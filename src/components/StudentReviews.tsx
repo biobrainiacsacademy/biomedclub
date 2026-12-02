@@ -10,13 +10,8 @@ interface StudentReviewsProps {
 
 const reviews = [
   {
-    text: "You taught me more than my science teacher and helped me with an upcoming test.",
-    name: "Dalam",
-    role: "BioBrainiacs Learner",
-  },
-  {
-    text: "Great information present within this organization.",
-    name: "Sachin",
+    text: "This academy has helped me increase my knowledge and interest in biology. The interactive learning, and the way the slides are made, keeps me attentive. If anyone has an interest in biology, I highly suggest learning from here.",
+    name: "Viren",
     role: "BioBrainiacs Learner",
   },
   {
@@ -25,8 +20,13 @@ const reviews = [
     role: "BioBrainiacs Learner",
   },
   {
-    text: "This academy has helped me increase my knowledge and interest in biology. The interactive learning, and the way the slides are made, keeps me attentive. If anyone has an interest in biology, I highly suggest learning from here.",
-    name: "Viren",
+    text: "You taught me more than my science teacher and helped me with an upcoming test.",
+    name: "Dalam",
+    role: "BioBrainiacs Learner",
+  },
+  {
+    text: "I like how the organizers are very interactive with their members and include everyone in the labs.",
+    name: "Jeevesh",
     role: "BioBrainiacs Learner",
   },
   {
@@ -35,8 +35,8 @@ const reviews = [
     role: "BioBrainiacs Learner",
   },
   {
-    text: "I like how the organizers are very interactive with their members and include everyone in the labs.",
-    name: "Jeevesh",
+    text: "Great information present within this organization.",
+    name: "Sachin",
     role: "BioBrainiacs Learner",
   },
 ];
