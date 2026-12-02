@@ -1,7 +1,8 @@
-import { Star, Quote } from "lucide-react";
-import { useRef } from "react";
+import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useMousePosition } from "@/hooks/use-mouse-position";
-import { Reveal } from "@/lib/motion";
+import { Reveal, EASE } from "@/lib/motion";
 
 interface StudentReviewsProps {
   onRateClick: () => void;
@@ -40,34 +41,81 @@ const reviews = [
   },
 ];
 
-const ReviewCard = ({ review, index }: { review: typeof reviews[0]; index: number }) => {
+const ReviewCard = ({ review }: { review: typeof reviews[0] }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const mouse = useMousePosition(cardRef as React.RefObject<HTMLElement>);
 
   return (
-    <Reveal variant="up" delay={(index % 2) * 0.12} distance={36}>
-      <div
-        ref={cardRef}
-        className="card-gradient rounded-xl p-6 relative interactive-card group"
-        style={{
-          transform: `perspective(600px) rotateX(${mouse.y * -5}deg) rotateY(${mouse.x * 5}deg)`,
-          transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
-        }}
-      >
-        <Quote className="w-8 h-8 text-accent/30 absolute top-4 right-4 group-hover:text-accent/50 transition-colors duration-300" />
-        <p className="text-muted-foreground text-sm leading-relaxed mb-4 italic">
-          "{review.text}"
-        </p>
-        <div>
-          <p className="text-foreground font-semibold">{review.name}</p>
-          <p className="text-accent text-xs">{review.role}</p>
-        </div>
+    <div
+      ref={cardRef}
+      className="card-gradient rounded-xl p-6 md:p-8 relative interactive-card group min-h-[240px] md:min-h-[210px] flex flex-col justify-between"
+      style={{
+        transform: `perspective(600px) rotateX(${mouse.y * -5}deg) rotateY(${mouse.x * 5}deg)`,
+        transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+      }}
+    >
+      <Quote className="w-8 h-8 text-accent/30 absolute top-4 right-4 group-hover:text-accent/50 transition-colors duration-300" />
+      <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-4 italic">
+        "{review.text}"
+      </p>
+      <div>
+        <p className="text-foreground font-semibold">{review.name}</p>
+        <p className="text-accent text-xs">{review.role}</p>
       </div>
-    </Reveal>
+    </div>
+  );
+};
+
+const ArrowButton = ({
+  direction,
+  onClick,
+}: {
+  direction: "left" | "right";
+  onClick: () => void;
+}) => {
+  const Icon = direction === "left" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={direction === "left" ? "Previous review" : "Next review"}
+      className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-full border border-accent/40 bg-card/60 flex items-center justify-center text-accent hover:bg-accent/15 hover:border-accent hover:scale-110 active:scale-95 transition-all duration-300"
+    >
+      <Icon className="w-5 h-5 md:w-6 md:h-6" />
+    </button>
   );
 };
 
 const StudentReviews = ({ onRateClick }: StudentReviewsProps) => {
+  const reduce = useReducedMotion();
+  const [[index, direction], setState] = useState<[number, number]>([0, 0]);
+  const touchX = useRef<number | null>(null);
+
+  const paginate = useCallback((dir: number) => {
+    setState(([i]) => [(i + dir + reviews.length) % reviews.length, dir]);
+  }, []);
+
+  const goTo = useCallback((target: number) => {
+    setState(([i]) => [target, target > i ? 1 : -1]);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") paginate(1);
+      if (e.key === "ArrowLeft") paginate(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [paginate]);
+
+  const variants = {
+    enter: (dir: number) =>
+      reduce ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? 70 : -70 },
+    center: { opacity: 1, x: 0 },
+    exit: (dir: number) =>
+      reduce ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? -70 : 70 },
+  };
+
   return (
     <section className="py-8 px-4">
       <Reveal variant="up" distance={32}>
@@ -87,9 +135,53 @@ const StudentReviews = ({ onRateClick }: StudentReviewsProps) => {
         </div>
       </Reveal>
 
-      <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-6">
-        {reviews.map((review, index) => (
-          <ReviewCard key={index} review={review} index={index} />
+      <Reveal variant="up" distance={36}>
+        <div
+          className="flex items-center justify-center gap-3 md:gap-5 max-w-3xl mx-auto mb-5"
+          onTouchStart={(e) => {
+            touchX.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            if (Math.abs(dx) > 40) paginate(dx < 0 ? 1 : -1);
+            touchX.current = null;
+          }}
+        >
+          <ArrowButton direction="left" onClick={() => paginate(-1)} />
+
+          <div className="flex-1 min-w-0 overflow-hidden">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div
+                key={index}
+                custom={direction}
+                variants={variants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: reduce ? 0.25 : 0.45, ease: EASE }}
+              >
+                <ReviewCard review={reviews[index]} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <ArrowButton direction="right" onClick={() => paginate(1)} />
+        </div>
+      </Reveal>
+
+      <div className="flex items-center justify-center gap-2 mb-6">
+        {reviews.map((review, i) => (
+          <button
+            key={review.name}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={`Show review from ${review.name}`}
+            aria-current={i === index}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === index ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+            }`}
+          />
         ))}
       </div>
 
