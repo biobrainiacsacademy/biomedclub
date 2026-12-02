@@ -14,8 +14,8 @@ const stats = [{
   label: "Topics Covered"
 }, {
   icon: Eye,
-  value: 20000,
-  displayValue: "20K+",
+  value: 30000,
+  displayValue: "30K+",
   label: "Online Audience"
 }];
 
@@ -52,7 +52,7 @@ const StatCard = ({ stat, isVisible, index }: { stat: typeof stats[0]; isVisible
   const formatValue = () => {
     if (stat.displayValue) {
       const ratio = count / stat.value;
-      return `${Math.round(20 * ratio)}K+`;
+      return `${Math.round(30 * ratio)}K+`;
     }
     return count.toString() + (stat.suffix || "");
   };
