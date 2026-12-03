@@ -13,7 +13,6 @@ import PreviouslyTaught from "@/components/PreviouslyTaught";
 import StudentReviews from "@/components/StudentReviews";
 
 import ConnectWithUs from "@/components/ConnectWithUs";
-import JoinPopup from "@/components/JoinPopup";
 import RateUsForm from "@/components/RateUsForm";
 import biobrainiacsLogo from "@/assets/biobrainiacs-logo-new.png";
 
@@ -75,8 +74,6 @@ const Index = () => {
           <p className="text-muted-foreground text-sm">© 2026 BioBrainiacs Academy</p>
         </footer>
       </FadeIn>
-      
-      <JoinPopup />
       
       <RateUsForm 
         isOpen={showRateUs} 

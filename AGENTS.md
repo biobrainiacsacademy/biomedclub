@@ -2,7 +2,7 @@
 
 ## Technical rules
 
-- Email only lesson signups use the validated join_biobrainiacs RPC and existing registrations records; no student names are fabricated. Store only joined or dismissed popup status in browser storage. Why: preserves private signup records and remembers visitor choices without storing emails locally.
+- Email lesson signups use a validated RPC into the existing registrations records, never fabricate student names, and already collected records stay in place. Why: preserves private signup records and keeps any future email collection server validated.
 
 - In person BioMed registrations use a dedicated validated RPC to save into registrations with school_id and event_name; keep public reads denied and validate and rate limit on the server. Why: supports registrations without collecting an email or exposing student identifiers.
 

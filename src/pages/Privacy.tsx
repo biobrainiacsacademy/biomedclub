@@ -32,7 +32,6 @@ const Privacy = () => (
             name, grade level, and any optional questions or comments you write. In person BioMed
             Club registration collects first and last name and School ID, without an email address.
           </li>
-          <li>Join BioBrainiacs popup: your personal email address for free lesson and club updates.</li>
           <li>Reviews and feedback: your rating, optional name, and the comments you write.</li>
           <li>Q and A: the questions you submit for a guest speaker, and question likes.</li>
           <li>
@@ -99,7 +98,6 @@ const Privacy = () => (
           your browser and in our database until you ask us to remove it. Clearing your browser
           storage removes the local copy.
         </p>
-        <p>The joining popup stores only your joined or dismissed choice in your browser so it stays closed after a refresh. Clearing browser storage resets this choice.</p>
       </Section>
 
       <Section title="Security">
