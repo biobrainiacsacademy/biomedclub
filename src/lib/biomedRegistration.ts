@@ -9,9 +9,11 @@ export const biomedRegistrationSchema = z.object({
 });
 
 export const biomedMeeting = {
-  date: "Monday, November 9, 2026",
+  title: "Bionic Frontiers: Inside Modern Prosthetics",
+  date: "Monday, December 7, 2026",
   time: "At lunch",
   room: "Room 246",
   hallway: "Engineering/CS hallway",
-  activities: ["Anatomy Challenge", "DNA Challenge", "DNA Extraction Lab"],
+  activities: ["Live Hydraulic Cyborg Hand Demo"],
+  note: "Candy will be provided",
 };

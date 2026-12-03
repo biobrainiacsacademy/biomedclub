@@ -63,7 +63,7 @@ const BioMedRegistrationForm = ({ isOpen, onClose }: { isOpen: boolean; onClose:
             {submitted ? "Thank you for registering!" : "Register for BioMed Club"}
           </DialogTitle>
           <DialogDescription className="leading-relaxed">
-            {biomedMeeting.date}. {biomedMeeting.time}. {biomedMeeting.room} ({biomedMeeting.hallway}).
+            {biomedMeeting.title}. {biomedMeeting.date}. {biomedMeeting.time}. {biomedMeeting.room} ({biomedMeeting.hallway}).
           </DialogDescription>
         </DialogHeader>
         {submitted ? (
@@ -73,7 +73,9 @@ const BioMedRegistrationForm = ({ isOpen, onClose }: { isOpen: boolean; onClose:
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <p className="text-sm text-muted-foreground">Anatomy Challenge, DNA Challenge, and DNA Extraction Lab.</p>
+            <p className="text-sm text-muted-foreground">
+              {[...biomedMeeting.activities, biomedMeeting.note].filter(Boolean).join(". ")}.
+            </p>
             <input name="website" value={honeypot} onChange={e => setHoneypot(e.target.value)} className="absolute h-0 w-0 overflow-hidden opacity-0" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">

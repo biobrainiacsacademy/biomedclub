@@ -25,6 +25,7 @@ export type Database = {
           reschedule_preference: string | null
           topics_interest: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_feedback?: string | null
           attending_interest: string
@@ -54,6 +55,7 @@ export type Database = {
           likes: number
           question: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -86,6 +88,7 @@ export type Database = {
           username: string
           wrong_attempts: number
         }
+        ComputedFields: never
         Insert: {
           answered?: number
           best_streak?: number
@@ -138,6 +141,7 @@ export type Database = {
           school: string
           school_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -180,6 +184,7 @@ export type Database = {
           rating: number
           would_recommend: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           favorite_lesson: string
@@ -206,7 +211,7 @@ export type Database = {
     }
     Functions: {
       get_qa_questions: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           id: string
@@ -215,7 +220,7 @@ export type Database = {
         }[]
       }
       get_quiz_leaderboard: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           answered: number
           best_streak: number
