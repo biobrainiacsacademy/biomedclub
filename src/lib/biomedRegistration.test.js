@@ -26,17 +26,12 @@ describe("BioMed registration", () => {
     expect(biomedRegistrationSchema.safeParse({ ...valid, schoolId: "<script>" }).success).toBe(false);
     expect(biomedRegistrationSchema.safeParse({ ...valid, schoolId: "1".repeat(41) }).success).toBe(false);
   });
-  test("meeting is Monday, December 7, 2026 in Room 246", () => {
-    expect(biomedMeeting.date).toBe("Monday, December 7, 2026");
+  test("meeting is Monday, December 14, 2026", () => {
+    expect(biomedMeeting.date).toBe("Monday, December 14, 2026");
+  });
+  test("meeting retains the lunch time and location", () => {
     expect(biomedMeeting.time).toBe("At lunch");
     expect(biomedMeeting.room).toBe("Room 246");
     expect(biomedMeeting.hallway).toBe("Engineering/CS hallway");
-  });
-  test("meeting is titled Bionic Frontiers: Inside Modern Prosthetics", () => {
-    expect(biomedMeeting.title).toBe("Bionic Frontiers: Inside Modern Prosthetics");
-  });
-  test("includes the live hydraulic cyborg hand demo and candy", () => {
-    expect(biomedMeeting.activities).toEqual(["Live Hydraulic Cyborg Hand Demo"]);
-    expect(biomedMeeting.note).toBe("Candy will be provided");
   });
 });

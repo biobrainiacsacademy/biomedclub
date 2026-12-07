@@ -9,8 +9,8 @@ export const biomedRegistrationSchema = z.object({
 });
 
 export const biomedMeeting = {
-  title: "Bionic Frontiers: Inside Modern Prosthetics",
-  date: "Monday, December 7, 2026",
+  title: "Live Mega Cyborg Hand Demo!",
+  date: "Monday, December 14, 2026",
   time: "At lunch",
   room: "Room 246",
   hallway: "Engineering/CS hallway",
