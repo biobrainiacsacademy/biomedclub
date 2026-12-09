@@ -2,6 +2,12 @@
 
 ## Technical rules
 
+- Virtual meeting registrations use a dedicated validated RPC into registrations with a server controlled event label; public reads remain denied and existing rows remain untouched. Why: prevents virtual signups being recorded under an in person event.
+
+- Shared virtual meeting details and form validation live in src/lib/virtualMeeting.ts. Why: keeps the featured card and registration dialog consistent.
+
+- TypeScript tests use Vitest with the shared jsdom setup in src/test/setup.ts. Why: makes browser related validation checks reproducible.
+
 - Email lesson signups use a validated RPC into the existing registrations records, never fabricate student names, and already collected records stay in place. Why: preserves private signup records and keeps any future email collection server validated.
 
 - In person BioMed registrations use a dedicated validated RPC to save into registrations with school_id and event_name; keep public reads denied and validate and rate limit on the server. Why: supports registrations without collecting an email or exposing student identifiers.

@@ -43,6 +43,13 @@
       "when": 1796337712128,
       "tag": "0005_biomed_meeting_december_7",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796857079996,
+      "tag": "0006_register_biomedical_innovations",
+      "breakpoints": true
     }
   ]
 }

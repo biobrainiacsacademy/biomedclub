@@ -241,6 +241,18 @@ export type Database = {
         }
         Returns: string
       }
+      register_biomedical_innovations: {
+        Args: {
+          _comments?: string
+          _email: string
+          _first_name: string
+          _grade: string
+          _last_name: string
+          _school: string
+          _website?: string
+        }
+        Returns: string
+      }
       unlike_qa_question: { Args: { _id: string }; Returns: number }
     }
     Enums: {

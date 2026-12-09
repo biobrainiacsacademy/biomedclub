@@ -1,8 +1,6 @@
 # Tasks
 
-- [x] Restore the coming soon meeting message.
-- [x] Add a personal email joining popup with persistent dismissal and saved submissions.
-- [x] Verify joining and dismissal on desktop and phone.
-- [x] Add the December 7 BioMed Club meeting: Bionic Frontiers: Inside Modern Prosthetics, with registration saving to the database.
-- [x] Verify the meeting card and registration form on desktop and phone.
-- [x] Remove the Join BioBrainiacs popup from the site.
+- [x] Add the December 12 virtual meeting and compact December 14 demo below it.
+- [x] Save virtual registrations privately under the correct event label.
+- [x] Verify registration and both cards on desktop and phone.
+- [x] Confirm how the owner will provide the Zoom link, manually by email.
