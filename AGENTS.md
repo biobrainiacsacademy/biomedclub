@@ -8,6 +8,10 @@
 
 - TypeScript tests use Vitest with the shared jsdom setup in src/test/setup.ts. Why: makes browser related validation checks reproducible.
 
+- Keep jest-dom on its Vitest compatible major and verify npm dependency resolution when changing test packages. Why: GitHub Pages installs with npm, which rejects incompatible peer dependencies even when Bun installs them.
+
+- GitHub Pages uses Node 24 with checkout and setup-node actions on their Node 24 runtime versions. Why: avoids deprecated action runtimes during deployment.
+
 - Email lesson signups use a validated RPC into the existing registrations records, never fabricate student names, and already collected records stay in place. Why: preserves private signup records and keeps any future email collection server validated.
 
 - In person BioMed registrations use a dedicated validated RPC to save into registrations with school_id and event_name; keep public reads denied and validate and rate limit on the server. Why: supports registrations without collecting an email or exposing student identifiers.

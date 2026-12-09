@@ -1,5 +1,5 @@
 # Tasks
 
-- [x] Simplify virtual registration labels, grade options, and supporting copy.
-- [x] Remove school collection while preserving earlier registrations.
-- [x] Verify saving without school on phone and computer.
+- [x] Fix the testing dependency conflict that blocks GitHub installation.
+- [x] Update GitHub actions and Node to supported versions.
+- [x] Verify dependency installation, tests, and the GitHub Pages build.
