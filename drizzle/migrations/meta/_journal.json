@@ -50,6 +50,13 @@
       "when": 1796857079996,
       "tag": "0006_register_biomedical_innovations",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796857743218,
+      "tag": "0007_virtual_registration_optional_school",
+      "breakpoints": true
     }
   ]
 }

@@ -248,7 +248,7 @@ export type Database = {
           _first_name: string
           _grade: string
           _last_name: string
-          _school: string
+          _school?: string
           _website?: string
         }
         Returns: string

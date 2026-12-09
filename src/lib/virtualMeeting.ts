@@ -1,6 +1,6 @@
 import { registrationSchema } from "./validation";
 
-export const virtualRegistrationSchema = registrationSchema.omit({ howHeard: true });
+export const virtualRegistrationSchema = registrationSchema.omit({ howHeard: true, school: true });
 export const virtualMeeting = {
   title: "Biomedical Innovations: Inside Today's Breakthrough Devices",
   date: "Saturday, December 12, 2026",

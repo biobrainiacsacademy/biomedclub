@@ -2,7 +2,7 @@
 
 ## Technical rules
 
-- Virtual meeting registrations use a dedicated validated RPC into registrations with a server controlled event label; public reads remain denied and existing rows remain untouched. Why: prevents virtual signups being recorded under an in person event.
+- Virtual meeting registrations use a dedicated validated RPC into registrations with a server controlled event label; public reads remain denied and existing rows remain untouched. Omit the school argument for the current virtual form and use the RPC default for the legacy required field. Why: prevents virtual signups being recorded under an in person event while avoiding unnecessary school collection.
 
 - Shared virtual meeting details and form validation live in src/lib/virtualMeeting.ts. Why: keeps the featured card and registration dialog consistent.
 
