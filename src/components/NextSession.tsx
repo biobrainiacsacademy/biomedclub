@@ -23,7 +23,6 @@ const NextSession = () => {
           <div aria-hidden className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-36 w-[130%] rounded-full bg-primary/10 blur-3xl" />
           <p className="relative text-[10px] uppercase tracking-widest text-primary mb-2">Virtual meeting</p>
           <h3 className="relative text-xl md:text-2xl font-bold text-foreground tracking-tight leading-tight">{virtualMeeting.title}</h3>
-          <p className="relative mt-3 text-sm leading-relaxed text-muted-foreground">Explore autonomous blood drawing robots and wearable brain stimulation headsets, plus a quick virtual demo of our hydraulic Mega Cyborg Hand.</p>
           <div className="relative mt-4 space-y-2 text-left">
             {details.map(({ icon: Icon, label, value }) => (
               <div key={label} className="flex items-center gap-2.5 rounded-lg border border-border/60 bg-background/40 px-3 py-2">
@@ -32,10 +31,10 @@ const NextSession = () => {
               </div>
             ))}
           </div>
-          <Button className="relative mt-5 w-full font-semibold" size="lg" onClick={() => setShowRegistration(true)}>Register Now</Button>
+          <Button className="relative mt-5 w-full font-semibold glow-gold vote-glow motion-reduce:animate-none" size="lg" onClick={() => setShowRegistration(true)}>Register Now</Button>
           <p className="relative mt-2 text-xs text-muted-foreground">Registration is required to receive the Zoom link.</p>
         </article>
-        <article aria-label="Live Mega Cyborg Hand Demo meeting" className="max-w-md mx-auto rounded-xl border border-border/60 bg-background/40 p-4 text-center">
+        <article aria-label="Live Mega Cyborg Hand Demo meeting" className="max-w-md mx-auto rounded-xl qa-glow-subtle p-4 text-center">
           <h3 className="text-base font-bold text-foreground">{biomedMeeting.title}</h3>
           <p className="mt-1.5 text-xs text-muted-foreground">Monday, December 14 · {biomedMeeting.time}</p>
           <p className="mt-1 text-xs text-muted-foreground">{biomedMeeting.room}, {biomedMeeting.hallway}</p>
